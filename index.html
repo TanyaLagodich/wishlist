@@ -180,45 +180,52 @@ document.querySelectorAll('.glist li').forEach(li => {
   items.push({id: 'g-' + slug(a.textContent), el: li, btn: cb, who: w, kind: 'game'});
 });
 if (isGuest) {
-  const stat = { set textContent(v) {} }; // плашка со статусом убрана
-  let state = {};
+  const stat = { set textContent(v) {} };
+  // анонимный ключ этого браузера: по нему можно снять только свою бронь
+  let token = '';
+  try { token = localStorage.getItem('wl-token') || ''; } catch (e) {}
+  if (!/^[a-f0-9-]{36}$/.test(token)) { token = crypto.randomUUID(); try { localStorage.setItem('wl-token', token); } catch (e) {} }
+  let taken = {}, mine = {};
   const render = () => {
-    let n = 0;
     for (const it of items) {
-      const taken = !!state[it.id]; if (taken) n++;
-      it.el.classList.toggle('taken', taken);
-      it.who.textContent = taken ? '— уже забронировано' : '';
-      if (it.kind === 'card') it.btn.textContent = taken ? 'Забронировано ✓ (снять)' : 'Беру! 🎁';
-      else it.btn.checked = taken;
+      const t = !!taken[it.id], m = !!mine[it.id];
+      it.el.classList.toggle('taken', t);
+      it.who.textContent = t ? (m ? '— это ваша бронь' : '— уже забронировано') : '';
+      it.btn.disabled = t && !m;
+      if (it.kind === 'card') it.btn.textContent = t ? (m ? 'Ваша бронь ✓ (снять)' : 'Уже забронировано') : 'Беру! 🎁';
+      else it.btn.checked = t;
     }
-    stat.textContent = 'Забронировано: ' + n;
   };
-  let loaded = false;
-  const apply = data => { if (data && typeof data === 'object') { state = {}; for (const k in data) if (data[k] === true) state[k] = true; loaded = true; try { localStorage.setItem('wl-res', JSON.stringify(state)); } catch (e) {} render(); } };
-  // мгновенно показываем последние известные брони, пока грузятся свежие
-  try { const c = JSON.parse(localStorage.getItem('wl-res') || 'null'); if (c) { state = c; render(); } } catch (e) {}
-  if (!Object.keys(state).length) for (const it of items) { it.btn.disabled = true; if (it.kind === 'card') it.btn.textContent = 'Загружаю…'; }
-  if (SHEET_URL === 'PASTE') { stat.textContent = 'Бронирование ещё не настроено.'; }
-  else {
+  const apply = data => {
+    if (!data || typeof data !== 'object' || typeof data.taken !== 'object') return;
+    taken = {}; mine = {};
+    for (const k in data.taken) if (data.taken[k] === true) taken[k] = true;
+    for (const k in (data.mine || {})) if (data.mine[k] === true) mine[k] = true;
+    try { localStorage.setItem('wl-res2', JSON.stringify({ taken, mine })); } catch (e) {}
+    render();
+  };
+  try { const c = JSON.parse(localStorage.getItem('wl-res2') || 'null'); if (c) apply(c); } catch (e) {}
+  if (!Object.keys(taken).length) for (const it of items) { it.btn.disabled = true; if (it.kind === 'card') it.btn.textContent = 'Загружаю…'; }
+  if (SHEET_URL !== 'PASTE') {
     let busy = 0;
     const load = async () => {
       if (busy) return;
-      try { const r = await fetch(SHEET_URL, { cache: 'no-store' }); apply(await r.json()); for (const it of items) it.btn.disabled = false; }
-      catch (e) { stat.textContent = 'Не получается загрузить брони — проверьте интернет.'; }
+      try { const r = await fetch(SHEET_URL + '?t=' + encodeURIComponent(token), { cache: 'no-store' }); apply(await r.json()); render(); } catch (e) {}
     };
     load();
     setInterval(() => { if (!document.hidden) load(); }, 15000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
     for (const it of items) {
       const toggle = async () => {
-        const taken = !state[it.id];
-        if (taken) state[it.id] = true; else delete state[it.id];
+        if (taken[it.id] && !mine[it.id]) { render(); return; }
+        const want = !taken[it.id];
+        if (want) { taken[it.id] = true; mine[it.id] = true; } else { delete taken[it.id]; delete mine[it.id]; }
         render(); it.btn.disabled = true; busy++;
         try {
-          const r = await fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: it.id, taken }) });
+          const r = await fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: it.id, taken: want, token }) });
           apply(await r.json());
-        } catch (e) { stat.textContent = 'Не удалось сохранить, попробуйте ещё раз.'; busy--; it.btn.disabled = false; return load(); }
-        busy--; it.btn.disabled = false;
+        } catch (e) { busy--; render(); return load(); }
+        busy--; render();
       };
       it.btn.addEventListener(it.kind === 'card' ? 'click' : 'change', toggle);
     }
