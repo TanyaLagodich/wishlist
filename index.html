@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вишлист Тани</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pangolin&family=Fredoka:wght@700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* VOICE: тёплый детский праздник, как на открытке
+   IDEA: листок со списком желаний, нарисованный мелками
+   PICTURE: огромные цифры 31 мелком и подарок с бантом
+   COLOUR and TYPE: беж-бумага, красный мелок, Pangolin + Nunito
+   LAYOUT: шапка-постер, ниже карточки желаний группами */
+:root{color-scheme:light dark;--bg:light-dark(#EFEAE0,#1f1a17);--card:light-dark(#FBF8F2,#2b2421);--ink:light-dark(#1E1E1E,#f3ece2);--soft:light-dark(#5C564C,#c9bfb2);--red:light-dark(#B3262B,#ef6a6e);--line:light-dark(#2B2B2B,#e9e0d4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red);font-weight:700}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.hero h1{font-family:'Pangolin',cursive;font-weight:400;font-size:clamp(40px,6vw,58px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.hero p{margin:0 0 10px;color:var(--soft);max-width:34em}
+.pic{width:100%;height:auto;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;background:var(--card)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.pic{max-width:420px;margin:0 auto}}
+</style>
+<header class="band">
+<div class="wrap hero">
+<div>
+<h1>Вишлист Тани<br>на 31-й день рождения</h1>
+<p>Самый лучший подарок — прийти и попрыгать со мной на батутах 🙂 Но если хочется что-то подарить, вот что меня порадует.</p>
+<p>Чтобы подарки не повторялись, напишите в общий чат, что берёте. Дорогое можно дарить вскладчину.</p>
+<div class="chips"><span class="chip">до 30 €</span><span class="chip">30–60 €</span><span class="chip">вскладчину</span></div>
+</div>
+<svg class="pic" viewBox="0 0 560 420" role="img" aria-label="Цифры 31, нарисованные красным мелком, и подарок с бантом">
+<defs>
+<filter id="cr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.75" result="g"/><feComposite in="SourceGraphic" in2="g" operator="in" result="a"/><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="2" result="w"/><feDisplacementMap in="a" in2="w" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter>
+<path id="sp" d="M0 -20 C3 -4 4 -3 20 0 C4 3 3 4 0 20 C-3 4 -4 3 -20 0 C-4 -3 -3 -4 0 -20Z"/>
+</defs>
+<g filter="url(#cr)"><text x="250" y="330" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="380" letter-spacing="-12" fill="#B3262B">31</text></g>
+<g stroke="#2B2B2B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="350" y="250" width="160" height="130" rx="6" fill="#FBF8F2"/>
+<rect x="338" y="214" width="184" height="42" rx="6" fill="#FBF8F2"/>
+<path d="M430 214 L430 380" stroke="#B3262B" stroke-width="16"/>
+<path d="M430 214 C400 170 360 178 372 204 C382 222 414 218 430 214 Z M430 214 C460 170 500 178 488 204 C478 222 446 218 430 214 Z" fill="#F6D6D2" stroke="#B3262B"/>
+</g>
+<g fill="#FBF8F2" stroke="#2B2B2B" stroke-width="2.5"><use href="#sp" transform="translate(60 60)"/><use href="#sp" transform="translate(520 90) scale(1.3)"/><use href="#sp" transform="translate(40 330) scale(.8)"/><use href="#sp" transform="translate(320 40) scale(.7)"/></g>
+</svg>
+</div>
+</header>
+
+<style>
+.sec h2{font-family:'Pangolin',cursive;font-weight:400;font-size:clamp(30px,4vw,40px);line-height:1.05;margin:0 0 6px}
+.sec .lead{margin:0 0 20px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:22px 8px 24px 10px/10px 22px 8px 20px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:20px;line-height:1.25}
+.card p{margin:0;font-size:16px}
+.price{font-weight:800;color:var(--red);white-space:nowrap}
+.note{font-size:14px;color:var(--soft)}
+.card a{margin-top:auto;padding-top:6px}
+.sec+.sec{padding-top:0}
+</style>
+
+<section class="band sec"><div class="wrap">
+<h2>LEGO</h2>
+<p class="lead">Очень люблю лего, особенно цветы и всё новогоднее.</p>
+<div class="grid">
+<article class="card"><h3>LEGO Botanicals — любой набор</h3><p class="price">от ~30 €</p><p>Как вариант — вот эти, но можно выбрать любые, кроме <a href="https://www.lego.com/es-es/product/succulents-10309">суккулентов</a> (они у меня уже есть):</p>
+<ul style="margin:0;padding-left:1.2em"><li><a href="https://www.lego.com/es-es/product/hanging-golden-pothos-11512">Подвесной потос (11512)</a></li><li><a href="https://www.lego.com/es-es/product/orchid-10311">Орхидея (10311)</a></li><li><a href="https://www.lego.com/es-es/product/lucky-bamboo-10344">Бамбук счастья (10344)</a></li></ul><a href="https://www.lego.com/es-es/themes/botanicals">Все наборы Botanicals на lego.com</a></article>
+<article class="card"><h3>Рождественское LEGO</h3><p class="price">от ~10–40 €</p><p>Любые новогодние наборы: венки, ёлочные игрушки, домики, сезонные мини-наборы.</p><p class="note">Подойдёт что угодно маленькое и праздничное, например новогодние цветы Botanicals.</p><a href="https://www.lego.com/es-es/search?q=navidad">Новогоднее LEGO на lego.com</a></article>
+<article class="card"><h3>LEGO Ideas Orange Cat (21376)</h3><p class="price">~100–110 €</p><p>Рыжий кот из лего — моя мечта 🧡 Дорогой, поэтому идеален, чтобы подарить вскладчину.</p><a href="https://www.lego.com/es-es/product/orange-cat-21376">Набор на lego.com</a></article>
+</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Для души</h2>
+<p class="lead">Что-то спокойное и творческое на вечер.</p>
+<div class="grid">
+<article class="card"><h3>Раскраска для взрослых + карандаши или маркеры</h3><p class="price">~20–40 €</p><p>Любая красивая раскраска для взрослых — хочу попробовать раскрашивать! И набор хороших карандашей или маркеров к ней: своих у меня нет.</p></article>
+</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Игры для PlayStation</h2>
+<p class="lead">Есть игры, которые очень хочу, но всё никак себе не куплю. Ниже весь мой список — выбирайте любую.</p>
+<div class="grid">
+<article class="card"><h3>Until Dawn — самая желанная!</h3><p class="price">~70 €</p><p>Очень хочу поиграть! Подойдёт диск для PS5 (у меня есть дисковод) или цифровая версия.</p><a href="https://store.playstation.com/es-es/product/EP9000-PPSA15421_00-FULLGAME00000001">Until Dawn в PS Store</a></article>
+<article class="card"><h3>Подарочная карта PlayStation Store</h3><p class="price">любая сумма</p><p>Если не знаете, какую игру выбрать, карту я потрачу на игру из своего списка. Её можно распечатать или отправить мне на почту.</p><p class="note">Нужна карта для испанского PlayStation Store, в евро.</p><a href="https://www.playstation.com/es-es/playstation-gift-cards/">Карты на playstation.com</a></article>
+</div>
+<style>
+.gwrap{margin-top:22px;background:var(--card);border:2.5px solid var(--line);border-radius:22px 8px 24px 10px/10px 22px 8px 20px;padding:20px 22px}
+.gwrap h3{margin:0 0 4px;font-size:20px}
+.gcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px 28px;margin-top:14px}
+.band-col h4{margin:10px 0 6px;font-size:16px;color:var(--red)}
+.glist{margin:0;padding:0;list-style:none}
+.glist li{padding:5px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 25%,transparent);font-size:15px;line-height:1.35}
+.glist a{font-weight:700}
+.plat{font-size:12px;color:var(--soft);white-space:nowrap}
+.pp{font-size:13px;color:var(--soft);white-space:nowrap;float:right;margin-left:8px}
+</style>
+<div class="gwrap"><h3>Весь мой список желаний в PlayStation Store</h3><p class="note" style="margin:0">Проще всего подарить карту PS Store — игру я выберу сама. Но если увидите одну из этих игр на диске для PS5 (у меня есть дисковод) — тоже супер! Цены примерные, без скидок.</p>
+<div class="gcols"><div class="band-col"><h4>до 30 €</h4><ul class="glist"><li><a href="https://store.playstation.com/es-es/product/EP0006-CUSA10416_00-COLDWOODPIKE0000">Unravel Two</a> <span class="plat">PS4</span> <span class="pp">~20 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP9000-CUSA09417_00-DETROIT000000001">Detroit: Become Human</a> <span class="plat">PS4</span> <span class="pp">~30 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP2333-PPSA02101_00-STRAYSIEE0000000">Stray</a> <span class="plat">PS5/PS4</span> <span class="pp">~30 €</span></li><li><a href="https://store.playstation.com/es-es/product/UP6312-PPSA27581_00-0368189183871703">Hellblade: Senua’s Sacrifice</a> <span class="plat">PS5</span> <span class="pp">~30 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP4176-PPSA07265_00-2590470597939016">Layers of Fear</a> <span class="plat">PS5</span> <span class="pp">~30 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP4176-PPSA02117_00-8201964206903574">Observer: System Redux</a> <span class="plat">PS5/PS4</span> <span class="pp">~30 €</span></li><li><a href="https://store.playstation.com/es-es/product/HP1597-PPSA25717_00-ENDOFABYSS000000">End of Abyss</a> <span class="plat">PS5</span> <span class="pp">~30 €</span></li></ul></div><div class="band-col"><h4>30–50 €</h4><ul class="glist"><li><a href="https://store.playstation.com/es-es/product/EP4064-CUSA10870_00-OVERCOOKEDDCBN00">Overcooked! + Overcooked! 2</a> <span class="plat">PS4</span> <span class="pp">~35 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP3236-PPSA04698_00-5793122806301854">Visage</a> <span class="plat">PS5/PS4</span> <span class="pp">~35 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP3446-PPSA07370_00-7964977575636485">MADiSON</a> <span class="plat">PS5</span> <span class="pp">~35 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP1875-PPSA31341_00-SHREK2REMASTERED">Shrek 2 Remastered</a> <span class="plat">PS5</span> <span class="pp">~36 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP4139-PPSA09192_00-CITIESSKYLINESEU">Cities: Skylines — Remastered</a> <span class="plat">PS5/PS4</span> <span class="pp">~40 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP1833-PPSA02391_00-DUNEAWAKENING000">Dune: Awakening</a> <span class="plat">PS5</span> <span class="pp">~50 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP6311-PPSA25991_00-0714721000209651">Hellblade II: Senua’s Saga</a> <span class="plat">PS5</span> <span class="pp">~50 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP4497-PPSA04029_00-0000000000000N22">Cyberpunk 2077</a> <span class="plat">PS5/PS4</span> <span class="pp">~50 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP1004-PPSA30523_00-REDEMPTION000001">Red Dead Redemption</a> <span class="plat">PS5/PS4</span> <span class="pp">~50 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP9000-PPSA05684_00-UNCHARTED4R00000">UNCHARTED: Legacy of Thieves</a> <span class="plat">PS5</span> <span class="pp">~50 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP8253-PPSA16384_00-SMGDARKPICTURESE">Directive 8020</a> <span class="plat">PS5</span> <span class="pp">~50 €</span></li></ul></div><div class="band-col"><h4>50–70 €</h4><ul class="glist"><li><a href="https://store.playstation.com/es-es/product/EP0082-PPSA02047_00-4588917401265178">Life is Strange: True Colors</a> <span class="plat">PS5/PS4</span> <span class="pp">~60 €</span></li><li><a href="https://store.playstation.com/es-es/product/UP0102-PPSA02530_00-PRAGMATA00000000">PRAGMATA</a> <span class="plat">PS5</span> <span class="pp">~60 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP9000-PPSA01521_00-FORBIDDENWESTPS5">Horizon Forbidden West</a> <span class="plat">PS5/PS4</span> <span class="pp">~60 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP9000-PPSA01968_00-DEATHSTRADCDDE01">Death Stranding</a> <span class="plat">PS5</span> <span class="pp">~60 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP4133-PPSA02785_00-APLAGUEOUTBURST0">A Plague Tale: Requiem</a> <span class="plat">PS5</span> <span class="pp">~60 €</span></li><li><a href="https://store.playstation.com/es-es/product/JP0101-PPSA21159_00-MAINGAME00000000">SILENT HILL f</a> <span class="plat">PS5</span> <span class="pp">~70 €</span></li></ul></div><div class="band-col"><h4>от 70 € — можно вскладчину</h4><ul class="glist"><li><a href="https://store.playstation.com/es-es/product/EP0006-PPSA03846_00-DSBDLXEDITION000">Dead Space</a> <span class="plat">PS5</span> <span class="pp">~80 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP9001-PPSA01316_00-GT7STD0000000PS5">Gran Turismo 7</a> <span class="plat">PS5/PS4</span> <span class="pp">~80 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP9000-PPSA01285_00-RETURNALGAME0001">Returnal</a> <span class="plat">PS5</span> <span class="pp">~80 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP9000-PPSA08338_00-MARVELSPIDERMAN2">Marvel’s Spider-Man 2</a> <span class="plat">PS5</span> <span class="pp">~80 €</span></li><li><a href="https://store.playstation.com/es-es/product/EP9000-PPSA07642_00-THELASTOFUSPART1">The Last of Us Part I</a> <span class="plat">PS5</span> <span class="pp">~80 €</span><br><span class="plat">или обе части: ещё <a href="https://store.playstation.com/es-es/product/EP9000-PPSA15508_00-THELASTOFUSPART2">Part II Remastered</a>, ~50 €</span></li></ul></div></div></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Впечатления</h2>
+<p class="lead">Хочу попробовать новое в Барселоне.</p>
+<div class="grid">
+<article class="card"><h3>Флоатинг</h3><p class="price">от ~50 €</p><p>Никогда не пробовала! Подойдёт сеанс в любом центре флоатинга в Барселоне.</p><p class="note">Например, Flotarium в Грасии: там есть подарочные сертификаты.</p><a href="https://www.flotarium.com/">Flotarium в Грасии</a></article>
+<article class="card"><h3>Картинг в помещении</h3><p class="price">цены на сайте</p><p>Сеанс в Indoor Karting Barcelona.</p><p class="note">Sant Feliu de Llobregat. Билеты можно купить онлайн.</p><a href="https://indoorkartingbarcelona.com/">indoorkartingbarcelona.com</a></article>
+<article class="card"><h3>Боулинг, квест или другое развлечение</h3><p class="price">на ваш выбор</p><p>Что угодно весёлое, куда можно сходить: боулинг, квест, мини-гольф, скалодром.</p><p class="note">Можно подарить сертификат или просто сходить вместе.</p></article>
+</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Сертификаты в магазины</h2>
+<p class="lead">Сама выберу то, что подойдёт. Я веган, поэтому выбираю вещи без кожи и шерсти.</p>
+<div class="grid">
+<article class="card"><h3>Nike, Adidas, Oysho</h3><p class="price">любая сумма</p><p>Спортивная одежда для тренировок и танцев, одежда для дома.</p><p class="note">Подойдёт и любой другой спортивный магазин.</p></article>
+<article class="card"><h3>Ваш любимый магазин</h3><p class="price">любая сумма</p><p>Если знаете интересный магазин, который мне стоит открыть для себя, — буду рада сертификату туда!</p></article>
+</div>
+</div></section>
+
+<style>
+.foot{text-align:center;font-family:'Pangolin',cursive;font-size:26px;padding-bottom:56px}
+</style>
+<footer class="band foot"><div class="wrap">Спасибо! До встречи на батутах 21 декабря 🎈</div></footer>
+
+
+<style>
+.gbar{display:none;position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:12px max(5vw,16px);font-size:15px}
+.gbar .in{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.guest .gbar{display:block}
+.res{display:none;margin-top:10px}
+.guest .res{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rbtn{font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;border:2.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.rbtn:focus-visible,.gchk:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.taken .rbtn{background:var(--red);color:#fff;border-color:var(--red)}
+.who{font-size:14px;color:var(--soft)}
+.gchk{display:none;width:22px;height:22px;margin:0 8px 0 0;vertical-align:-5px;accent-color:#B3262B}
+.guest .gchk{display:inline-block}
+.glist li.taken a{text-decoration:line-through;opacity:.6}
+.gstat{font-size:14px;opacity:.9}
+</style>
+
+
+<script>
+// === Вставьте сюда ссылку веб-приложения Apps Script (Развернуть → Веб-приложение) ===
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbw2bSObtd-txlgWBGEIKd8rNv2fFA2JmRfkvbHZq3_oz7VHl-uBONUlGDUrM6fq1mRO7w/exec";
+// ===================================================================================
+{
+const isGuest = true; // бронирование видно всем
+document.body.classList.add('guest');
+const slug = t => t.toLowerCase().replace(/[^a-z0-9а-яё]+/gi,'-').replace(/^-|-$/g,'').slice(0,80) || 'item';
+const items = [];
+document.querySelectorAll('.card').forEach(c => {
+  const h = c.querySelector('h3'); if (!h) return;
+  const box = document.createElement('div'); box.className = 'res';
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'rbtn'; b.textContent = 'Беру! 🎁';
+  const w = document.createElement('span'); w.className = 'who';
+  box.append(b, w); c.append(box);
+  items.push({id: 'c-' + slug(h.textContent), el: c, btn: b, who: w, kind: 'card'});
+});
+document.querySelectorAll('.glist li').forEach(li => {
+  const a = li.querySelector('a'); if (!a) return;
+  const cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'gchk';
+  cb.setAttribute('aria-label', 'Забронировать: ' + a.textContent);
+  li.prepend(cb);
+  const w = document.createElement('span'); w.className = 'who'; w.style.marginLeft = '6px'; a.after(w);
+  items.push({id: 'g-' + slug(a.textContent), el: li, btn: cb, who: w, kind: 'game'});
+});
+if (isGuest) {
+  const stat = { set textContent(v) {} }; // плашка со статусом убрана
+  let state = {};
+  const render = () => {
+    let n = 0;
+    for (const it of items) {
+      const taken = !!state[it.id]; if (taken) n++;
+      it.el.classList.toggle('taken', taken);
+      it.who.textContent = taken ? '— уже забронировано' : '';
+      if (it.kind === 'card') it.btn.textContent = taken ? 'Забронировано ✓ (снять)' : 'Беру! 🎁';
+      else it.btn.checked = taken;
+    }
+    stat.textContent = 'Забронировано: ' + n;
+  };
+  const apply = data => { if (data && typeof data === 'object') { state = {}; for (const k in data) if (data[k] === true) state[k] = true; render(); } };
+  if (SHEET_URL === 'PASTE') { stat.textContent = 'Бронирование ещё не настроено.'; }
+  else {
+    let busy = 0;
+    const load = async () => {
+      if (busy) return;
+      try { const r = await fetch(SHEET_URL); apply(await r.json()); }
+      catch (e) { stat.textContent = 'Не получается загрузить брони — проверьте интернет.'; }
+    };
+    load();
+    setInterval(() => { if (!document.hidden) load(); }, 15000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+    for (const it of items) {
+      const toggle = async () => {
+        const taken = !state[it.id];
+        if (taken) state[it.id] = true; else delete state[it.id];
+        render(); it.btn.disabled = true; busy++;
+        try {
+          const r = await fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: it.id, taken }) });
+          apply(await r.json());
+        } catch (e) { stat.textContent = 'Не удалось сохранить, попробуйте ещё раз.'; busy--; it.btn.disabled = false; return load(); }
+        busy--; it.btn.disabled = false;
+      };
+      it.btn.addEventListener(it.kind === 'card' ? 'click' : 'change', toggle);
+    }
+  }
+}
+}
+</script>
+
+</body>
+</html>
