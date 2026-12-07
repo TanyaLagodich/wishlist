@@ -193,13 +193,17 @@ if (isGuest) {
     }
     stat.textContent = 'Забронировано: ' + n;
   };
-  const apply = data => { if (data && typeof data === 'object') { state = {}; for (const k in data) if (data[k] === true) state[k] = true; render(); } };
+  let loaded = false;
+  const apply = data => { if (data && typeof data === 'object') { state = {}; for (const k in data) if (data[k] === true) state[k] = true; loaded = true; try { localStorage.setItem('wl-res', JSON.stringify(state)); } catch (e) {} render(); } };
+  // мгновенно показываем последние известные брони, пока грузятся свежие
+  try { const c = JSON.parse(localStorage.getItem('wl-res') || 'null'); if (c) { state = c; render(); } } catch (e) {}
+  if (!Object.keys(state).length) for (const it of items) { it.btn.disabled = true; if (it.kind === 'card') it.btn.textContent = 'Загружаю…'; }
   if (SHEET_URL === 'PASTE') { stat.textContent = 'Бронирование ещё не настроено.'; }
   else {
     let busy = 0;
     const load = async () => {
       if (busy) return;
-      try { const r = await fetch(SHEET_URL); apply(await r.json()); }
+      try { const r = await fetch(SHEET_URL, { cache: 'no-store' }); apply(await r.json()); for (const it of items) it.btn.disabled = false; }
       catch (e) { stat.textContent = 'Не получается загрузить брони — проверьте интернет.'; }
     };
     load();
