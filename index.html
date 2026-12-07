@@ -151,6 +151,9 @@ a{color:var(--red);font-weight:700}
 .guest .gchk{display:inline-block}
 .glist li.taken a{text-decoration:line-through;opacity:.6}
 .gstat{font-size:14px;opacity:.9}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:8px;vertical-align:-2px;animation:wlspin .7s linear infinite}
+@keyframes wlspin{to{transform:rotate(360deg)}}
+.rbtn:disabled{cursor:default}
 </style>
 
 
@@ -185,11 +188,21 @@ if (isGuest) {
   let token = '';
   try { token = localStorage.getItem('wl-token') || ''; } catch (e) {}
   if (!/^[a-f0-9-]{36}$/.test(token)) { token = crypto.randomUUID(); try { localStorage.setItem('wl-token', token); } catch (e) {} }
-  let taken = {}, mine = {};
+  let taken = {}, mine = {}, loading = true;
+  const pending = {};
+  const spinner = () => { const sp = document.createElement('span'); sp.className = 'spin'; sp.setAttribute('aria-hidden', 'true'); return sp; };
   const render = () => {
     for (const it of items) {
-      const t = !!taken[it.id], m = !!mine[it.id];
+      const t = !!taken[it.id], m = !!mine[it.id], p = !!pending[it.id];
       it.el.classList.toggle('taken', t);
+      it.btn.setAttribute('aria-busy', String(p || loading));
+      if (loading || p) {
+        it.btn.disabled = true;
+        const label = loading ? 'Загружаю…' : 'Сохраняю…';
+        if (it.kind === 'card') { it.btn.replaceChildren(spinner(), label); it.who.textContent = ''; }
+        else { it.who.replaceChildren(spinner(), label.toLowerCase()); it.btn.checked = p ? !!pending[it.id].want : t; }
+        continue;
+      }
       it.who.textContent = t ? (m ? '— это ваша бронь' : '— уже забронировано') : '';
       it.btn.disabled = t && !m;
       if (it.kind === 'card') it.btn.textContent = t ? (m ? 'Ваша бронь ✓ (снять)' : 'Уже забронировано') : 'Беру! 🎁';
@@ -201,16 +214,17 @@ if (isGuest) {
     taken = {}; mine = {};
     for (const k in data.taken) if (data.taken[k] === true) taken[k] = true;
     for (const k in (data.mine || {})) if (data.mine[k] === true) mine[k] = true;
+    loading = false;
     try { localStorage.setItem('wl-res2', JSON.stringify({ taken, mine })); } catch (e) {}
     render();
   };
   try { const c = JSON.parse(localStorage.getItem('wl-res2') || 'null'); if (c) apply(c); } catch (e) {}
-  if (!Object.keys(taken).length) for (const it of items) { it.btn.disabled = true; if (it.kind === 'card') it.btn.textContent = 'Загружаю…'; }
+  render();
   if (SHEET_URL !== 'PASTE') {
     let busy = 0;
     const load = async () => {
       if (busy) return;
-      try { const r = await fetch(SHEET_URL + '?t=' + encodeURIComponent(token), { cache: 'no-store' }); apply(await r.json()); render(); } catch (e) {}
+      try { const r = await fetch(SHEET_URL + '?t=' + encodeURIComponent(token), { cache: 'no-store' }); apply(await r.json()); render(); } catch (e) { if (loading) { loading = false; render(); } }
     };
     load();
     setInterval(() => { if (!document.hidden) load(); }, 15000);
@@ -218,13 +232,13 @@ if (isGuest) {
     for (const it of items) {
       const toggle = async () => {
         if (taken[it.id] && !mine[it.id]) { render(); return; }
+        if (pending[it.id] || loading) return;
         const want = !taken[it.id];
-        if (want) { taken[it.id] = true; mine[it.id] = true; } else { delete taken[it.id]; delete mine[it.id]; }
-        render(); it.btn.disabled = true; busy++;
+        pending[it.id] = { want }; render(); busy++;
         try {
           const r = await fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: it.id, taken: want, token }) });
-          apply(await r.json());
-        } catch (e) { busy--; render(); return load(); }
+          delete pending[it.id]; apply(await r.json());
+        } catch (e) { delete pending[it.id]; busy--; render(); return load(); }
         busy--; render();
       };
       it.btn.addEventListener(it.kind === 'card' ? 'click' : 'change', toggle);
